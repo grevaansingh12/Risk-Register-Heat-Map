@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-28T18:40:00Z",
+  "title": "Design System: Risk Register (audit workpaper)",
+  "extensions": {
+    "colorMeta": {
+      "green": { "role": "primary", "displayName": "Bookbinding Green", "tonalRamp": ["#dde9e0", "#2d6650", "#24533f", "#1f3d31", "#17302a"] },
+      "pencil": { "role": "secondary", "displayName": "Red Pencil", "tonalRamp": ["#f8e4df", "#b3261e", "#8e1b14"] },
+      "ground": { "role": "neutral", "displayName": "Ledger Ground" },
+      "panel": { "role": "neutral", "displayName": "Working Panel" },
+      "band-vl": { "role": "data", "displayName": "Very low (sage)" },
+      "band-l": { "role": "data", "displayName": "Low (straw)" },
+      "band-m": { "role": "data", "displayName": "Moderate (ochre)" },
+      "band-h": { "role": "data", "displayName": "High (terracotta)" },
+      "band-vh": { "role": "data", "displayName": "Very high (brick)" }
+    },
+    "colors": {
+      "ground": "#e9eee7",
+      "panel": "#fbfcfa",
+      "panel-2": "#f2f5f0",
+      "rule": "#cbd5c7",
+      "rule-strong": "#a3b29e",
+      "ink": "#18201c",
+      "ink-soft": "#35403a",
+      "muted": "#56635c",
+      "green": "#1f3d31",
+      "green-2": "#24533f",
+      "green-3": "#2d6650",
+      "green-wash": "#dde9e0",
+      "pencil": "#b3261e",
+      "pencil-deep": "#8e1b14",
+      "pencil-wash": "#f8e4df",
+      "band-vl": "#dce6d5",
+      "band-l": "#e8e6bf",
+      "band-m": "#f1d48c",
+      "band-h": "#e6a46b",
+      "band-vh": "#cf6b52"
+    },
+    "typography": {
+      "family": "Archivo Variable (wght 100–900, wdth 62–125%), self-hosted",
+      "condensedLabels": "font-stretch 75–85%",
+      "scale": { "label": "0.75rem", "meta": "0.8125rem", "body": "0.9375rem", "panel-heading": "1.1875rem", "section-heading": "1.375rem", "intro": "1.75rem", "ledger": "2rem" }
+    },
+    "radii": { "sm": "6px", "md": "10px", "lg": "14px", "pill": "999px" },
+    "shadows": [
+      { "name": "panel", "value": "0 1px 0 rgb(24 32 28 / 0.04), 0 12px 28px -18px rgb(24 32 28 / 0.35)", "purpose": "Working panels." },
+      { "name": "button-primary", "value": "0 6px 14px -8px rgb(31 61 49 / 0.7)", "purpose": "Primary button." },
+      { "name": "drawer", "value": "-30px 0 60px -30px rgb(24 32 28 / 0.55)", "purpose": "Risk editor drawer." }
+    ],
+    "motion": [
+      { "name": "ease-out", "value": "cubic-bezier(0.22, 1, 0.36, 1)", "purpose": "Resting transitions, chip glide." },
+      { "name": "pencil-draw", "value": "560–720ms cubic-bezier(0.65, 0, 0.35, 1), stagger 55–90ms", "purpose": "Arrows and rings drawing on the heat map." },
+      { "name": "drawer", "value": "320ms", "purpose": "Editor slide-in." }
+    ]
+  }
+}
