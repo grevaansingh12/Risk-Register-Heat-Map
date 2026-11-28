@@ -46,7 +46,7 @@ function ScoreField({ name, legend, value, onChange, note }: { name: string; leg
           <select id={`${base}-l`} name={`${name}-l`} value={value.l} onChange={(e) => onChange({ ...value, l: Number(e.target.value) as Level })}>
             {[...LEVELS].reverse().map((l) => (
               <option key={l} value={l}>
-                {l} · {LIKELIHOOD[l].name} ({LIKELIHOOD[l].band})
+                {l} · {LIKELIHOOD[l].name} ({LIKELIHOOD[l].band.replace(' a year', '')})
               </option>
             ))}
           </select>
@@ -383,7 +383,7 @@ export default function RiskEditor({ risk, isNew, appetite, today, onSave, onDel
                 >
                   <Check size={16} aria-hidden="true" /> Mark reviewed today
                 </button>
-                <p className="field-hint">
+                <p className="field-hint has-icon">
                   {draft.lastReviewed ? (
                     <>
                       <Tick /> Last reviewed {date(draft.lastReviewed, true)}

@@ -49,7 +49,7 @@ export default function Report({ reg, today, onBack }: { reg: Register; today: s
           <dl className="sheet-meta">
             <div>
               <dt>For</dt>
-              <dd>Cyber risk committee</dd>
+              <dd>Risk committee</dd>
             </div>
             <div>
               <dt>Prepared</dt>

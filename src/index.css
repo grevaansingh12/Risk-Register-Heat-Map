@@ -1694,10 +1694,11 @@ th.col-num .th-sort {
 .field-hint {
   font-size: 0.8125rem;
   color: var(--muted);
+}
+.field-hint.has-icon {
   display: flex;
   align-items: center;
   gap: 6px;
-  flex-wrap: wrap;
 }
 .field-error {
   font-size: 0.8125rem;
@@ -1952,6 +1953,7 @@ th.col-num .th-sort {
   font-size: 1.75rem;
   letter-spacing: -0.02em;
   line-height: 1.15;
+  text-wrap: balance;
 }
 .sheet h1:focus {
   outline: none;
@@ -1960,7 +1962,8 @@ th.col-num .th-sort {
   display: grid;
   gap: 4px;
   font-size: 0.8125rem;
-  min-width: 220px;
+  min-width: 250px;
+  flex: none;
 }
 .sheet-meta div {
   display: grid;
@@ -2094,7 +2097,10 @@ th.col-num .th-sort {
     font-size: 13px;
   }
   .sheet h1 {
-    font-size: 1.5rem;
+    font-size: 1.45rem;
+  }
+  .sheet-meta {
+    gap: 1px;
   }
   .sheet-head {
     padding-bottom: 8px;
@@ -2116,8 +2122,8 @@ th.col-num .th-sort {
   .sheet-maps {
     gap: 6px 28px;
   }
-  .sheet-maps .hm-grid {
-    aspect-ratio: 5 / 2.6;
+  .sheet-maps .heatmap.is-compact .hm-grid {
+    aspect-ratio: 5 / 2.7;
   }
   .sheet-foot {
     font-size: 0.68rem;
