@@ -26,3 +26,8 @@ dist-ssr
 # impeccable working files
 .impeccable/review/
 .impeccable/mocks/
+
+# Local secrets
+.env
+.env.*
+!.env.example

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Plus, Download, FileText, Search, X, ChevronDown, ChevronRight, Upload, RotateCcw, FilePlus2, Check, AlertTriangle, SlidersHorizontal } from 'lucide-react'
-import { useRegister, validate } from './model/store'
+import { MAX_IMPORT_BYTES, useRegister, validate } from './model/store'
 import { aboveAppetite, isOpen, needsDecision, reviewOverdue, todayISO, totals } from './model/calc'
 import { newRisk } from './model/sample'
 import { BANDS, CSF_FUNCTIONS, IMPACT, LEVELS, LIKELIHOOD, SOURCES, STATUSES } from './model/scales'
@@ -156,6 +156,10 @@ export default function App() {
               onCsv={() => exportCsv(reg, today)}
               onJson={() => exportJson(reg, today)}
               onImport={(text) => {
+                if (text == null) {
+                  setNotice({ text: 'That file is too large to be a Risk Register backup (limit 1 MB).', tone: 'error' })
+                  return
+                }
                 try {
                   const res = validate(JSON.parse(text))
                   if (res.ok) store.importRegister(res.reg)
@@ -469,7 +473,7 @@ function Select({ id, label, value, onChange, children }: { id: string; label: s
   )
 }
 
-function ExportMenu(p: { onXlsx: () => void; onCsv: () => void; onJson: () => void; onImport: (text: string) => void; onReset: () => void; onBlank: () => void }) {
+function ExportMenu(p: { onXlsx: () => void; onCsv: () => void; onJson: () => void; onImport: (text: string | null) => void; onReset: () => void; onBlank: () => void }) {
   const [openMenu, setOpen] = useState(false)
   const wrap = useRef<HTMLDivElement>(null)
   const btn = useRef<HTMLButtonElement>(null)
@@ -542,7 +546,10 @@ function ExportMenu(p: { onXlsx: () => void; onCsv: () => void; onJson: () => vo
         onChange={async (e) => {
           const f = e.target.files?.[0]
           e.target.value = ''
-          if (f) p.onImport(await f.text())
+          if (!f) return
+          // Refuse oversized files before reading them into memory.
+          if (f.size > MAX_IMPORT_BYTES) p.onImport(null)
+          else p.onImport(await f.text())
         }}
       />
     </div>

@@ -67,8 +67,10 @@ function rows(reg: Register, today: string): Row[] {
 const csvCell = (v: string | number | null) => {
   if (v == null) return ''
   const s = String(v)
-  // Neutralise spreadsheet formula injection in exported text.
-  const safe = /^[=+\-@\t\r]/.test(s) && typeof v === 'string' ? `'${s}` : s
+  // Neutralise spreadsheet formula injection (CWE-1236) in exported text: a
+  // cell starting with = + - @ (or a tab, CR or full-width variant, even after
+  // leading spaces) is prefixed with ' so Excel and Sheets show it as text.
+  const safe = typeof v === 'string' && /^[\s\u3000]*[=+\-@\t\r\uFF1D\uFF0B\uFF0D\uFF20]/.test(s) ? `'${s}` : s
   return /[",\n\r]/.test(safe) ? `"${safe.replace(/"/g, '""')}"` : safe
 }
 
